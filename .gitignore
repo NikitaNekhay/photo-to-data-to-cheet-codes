@@ -1,8 +1,8 @@
 .env
 __pycache__/
 *.pyc
-photos/
-out/
+/photos/
+/out/
 debug_panel3.png
 /questions.json
 /questions.csv
