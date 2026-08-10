@@ -1,0 +1,10 @@
+.env
+__pycache__/
+*.pyc
+photos/
+out/
+debug_panel3.png
+/questions.json
+/questions.csv
+/questions.xlsx
+/cards.html
