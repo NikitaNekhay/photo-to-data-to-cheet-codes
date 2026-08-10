@@ -29,6 +29,10 @@ from pathlib import Path
 import cv2
 import numpy as np
 
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure"):
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+
 # ----------------------------------------------------------------------------- config
 GUTTER_MIN_LEVEL = 200      # яркость «белого» разделителя коллажа
 GUTTER_MIN_PX = 8           # минимальная толщина разделителя

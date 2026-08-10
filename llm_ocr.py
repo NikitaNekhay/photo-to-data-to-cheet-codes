@@ -29,6 +29,12 @@ from pathlib import Path
 
 import requests
 
+# Windows: если stdout уходит в файл/пайп, консоль подставляет cp1252 и падает
+# на первом же кириллическом print(). Форсируем UTF-8 независимо от окружения.
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure"):
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+
 from extract import Option, Question, export, repair_numbers
 
 PROMPT = """На изображении — скриншот вопроса теста на русском языке.
@@ -68,6 +74,12 @@ def setup_proxy(proxy: str | None):
             import socks  # noqa: F401  (pip install pysocks) — проверяем, что есть
         except ImportError:
             sys.exit("для socks-прокси нужен pysocks:  pip install pysocks")
+        # без "h" DNS резолвится локально — а без VPN api.groq.com локально
+        # не резолвится (getaddrinfo failed). Резолвим на стороне прокси.
+        if proxy.startswith("socks5://"):
+            proxy = "socks5h://" + proxy[len("socks5://"):]
+        elif proxy.startswith("socks4://"):
+            proxy = "socks4a://" + proxy[len("socks4://"):]
     PROXIES = {"http": proxy, "https": proxy}
     print(f"через {proxy}")
 
@@ -322,6 +334,12 @@ def main():
         opts = [str(t).strip() for t in res.get("options", [])]
         if len(opts) != len(q.options):
             q.warnings.append(f"LLM вернул {len(opts)} вариантов, CV нашёл {len(q.options)} — сверить вручную")
+            # CV не нашёл цветную плашку для лишних вариантов — не выбрасываем
+            # реально распознанный текст, просто у добавленных нет цвета/корректности
+            # (её никогда не решает LLM, только CV; сверка вручную остаётся в warnings)
+            for i in range(len(q.options), len(opts)):
+                q.options.append(Option(index=i + 1, color="gray",
+                                        is_correct=False, was_chosen=False))
         for o, t in zip(q.options, opts):
             if t:
                 o.text = re.sub(r"^\s*\d\s*[.)]\s*", "", t)

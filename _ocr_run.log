@@ -1,0 +1,38 @@
+   20260806_101009_p1: 429 — пауза 13.0с
+   20260806_101009_p1: 429 — пауза 9.0с
+   20260806_101009_p2: 429 — пауза 20.0с
+   20260806_101009_p3: 429 — пауза 9.0с
+   20260806_101009_p4: 429 — пауза 32.0с
+   20260806_101009_p5: 429 — пауза 30.0с
+   20260806_101009_p6: 429 — пауза 26.0с
+   20260806_101020_p1: 429 — пауза 21.0с
+   20260806_101020_p2: 429 — пауза 20.0с
+   20260806_101020_p3: 429 — пауза 21.0с
+   20260806_101020_p4: 429 — пауза 21.0с
+   20260806_101020_p5: 429 — пауза 21.0с
+   20260806_101020_p6: 429 — пауза 21.0с
+   20260806_101038_p1: 429 — пауза 10.0с
+   20260806_101038_p2: 429 — пауза 10.0с
+   20260806_101038_p3: 429 — пауза 10.0с
+   20260806_101038_p4: 429 — пауза 20.0с
+   20260806_101038_p5: 429 — пауза 20.0с
+   20260806_101038_p6: 429 — пауза 21.0с
+   20260806_101150_p1: 429 — пауза 10.0с
+   20260806_101150_p2: 429 — пауза 10.0с
+   20260806_101150_p3: 429 — пауза 9.0с
+   20260806_101150_p4: 429 — пауза 9.0с
+   20260806_101150_p4: SOCKSHTTPSConnectionPool(host='api.groq.com', port=443): Max retries exceeded with url: /openai/v1/chat/completions (Caused by NewConnectionError("SOCKSHTTPSConnection(host='api.groq.com', port=443): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it")) — повтор через 10с
+   20260806_101150_p4: SOCKSHTTPSConnectionPool(host='api.groq.com', port=443): Max retries exceeded with url: /openai/v1/chat/completions (Caused by NewConnectionError("SOCKSHTTPSConnection(host='api.groq.com', port=443): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it")) — повтор через 20с
+   20260806_101150_p4: SOCKSHTTPSConnectionPool(host='api.groq.com', port=443): Max retries exceeded with url: /openai/v1/chat/completions (Caused by NewConnectionError("SOCKSHTTPSConnection(host='api.groq.com', port=443): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it")) — повтор через 40с
+   20260806_101150_p5: SOCKSHTTPSConnectionPool(host='api.groq.com', port=443): Max retries exceeded with url: /openai/v1/chat/completions (Caused by NewConnectionError("SOCKSHTTPSConnection(host='api.groq.com', port=443): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it")) — повтор через 5с
+   20260806_101150_p5: SOCKSHTTPSConnectionPool(host='api.groq.com', port=443): Max retries exceeded with url: /openai/v1/chat/completions (Caused by NewConnectionError("SOCKSHTTPSConnection(host='api.groq.com', port=443): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it")) — повтор через 10с
+   20260806_101207_p1: 429 — пауза 11.0с
+   20260806_101207_p4: 429 — пауза 18.0с
+   20260806_101207_p6: 429 — пауза 12.0с
+   20260806_101226_p2: 429 — пауза 14.0с
+   20260806_101226_p3: 429 — пауза 3.0с
+   20260806_101226_p4: 429 — пауза 14.0с
+   20260806_101226_p5: 429 — пауза 19.0с
+   20260806_101226_p6: 429 — пауза 673.0с
+   20260806_101226_p6: 429 — пауза 598.0с
+EXIT_CODE=137
